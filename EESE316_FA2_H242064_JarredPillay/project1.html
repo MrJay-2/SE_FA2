@@ -1,0 +1,84 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STM32 Sensor Implementation | Jarred Pillay</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="project-page">
+
+    <header class="heading">
+        <h1>Project Technical Details</h1>
+        <p>Embedded Systems Engineering</p>
+    </header>
+
+    <section class="details-section theme-bg">
+        <div class="container">
+            <h2 class="dark-indigo-text">Sensor Implementation on the STM32</h2>
+            <div class="info-block">
+                <p><strong>Objective:</strong> To develop an interrupt-driven program to toggle between ultrasonic distance measurements and DHT22 environmental readings.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="details-section light-bg">
+        <div class="container">
+            <h3 class="dark-indigo-text" style="text-align: center;">Project Documentation & Media</h3>
+            <div class="download-grid">
+
+                <a href="docs/Sensors.pdf" class="download-btn" download>
+                    <span class="icon paper-icon">📄</span> Download Technical Report
+                </a>
+
+                <a href="docs/2Sensors.mp4" class="download-btn video-btn" download>
+                    <span class="icon video-icon">🎬</span> Download Video Demonstration
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <section class="details-section dark-bg">
+        <div class="container">
+            <h3 class="lavender-text">Core Components</h3>
+            <div class="grid">
+                <ul class="component-list">
+                    <li><strong>MCU:</strong> STM32 NUCLEO-F411RE</li>
+                    <li><strong>Distance:</strong> HC-SR04 Ultrasonic Sensor</li>
+                    <li><strong>Environment:</strong> DHT22-IC Temp/Humidity Sensor</li>
+                    <li><strong>Display:</strong> LCD1602 (16x2 Display)</li>
+                </ul>
+                <div class="detail-image-container">
+                    <img src="images/sensor_setup.png" alt="Hardware Setup" class="hardware-thumb">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <section class="details-section theme-bg">
+        <div class="container">
+            <h2 class="dark-indigo-text">Development Challenges</h2>
+
+            <div class="challenge-card">
+                <h4>DHT22 Timing Constraints</h4>
+                <p>Resolved intermittent readings by meticulously adjusting HAL-based software delays to meet the sensor's strict one-wire protocol requirements.</p>
+            </div>
+
+            <div class="challenge-card">
+                <h4>HC-SR04 Re-triggering</h4>
+                <p>Fixed an issue where the sensor wouldn't reset by explicitly clearing Timer and GPIO state registers within the Interrupt Service Routine (ISR).</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="project-footer">
+        <a href="FA2_HomePage.html" class="btn">Back to Home</a>
+    </footer>
+
+</body>
+</html>

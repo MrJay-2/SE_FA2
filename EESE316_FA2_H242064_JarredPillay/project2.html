@@ -1,0 +1,102 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MQ-2 Gas Alarm Project | Jarred Pillay</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="project-page">
+
+    <header class="heading">
+        <h1>MQ-2 Gas Alarm & Bluetooth Monitoring</h1>
+        <p>Embedded Systems & Wireless Communication</p>
+    </header>
+
+    <section class="details-section theme-bg">
+        <div class="container">
+            <h2 class="dark-indigo-text">Project Objective</h2>
+            <div class="info-block">
+                <p>The primary objective of this project was to design and implement a real-time, microcontroller-based gas monitoring and alarm system. The system continuously samples gas concentration, provides local alerts, and transmits data wirelessly via Bluetooth to a mobile device.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="details-section light-bg">
+        <div class="container">
+            <h3 class="dark-indigo-text" style="text-align: center;">Project Documentation & Media</h3>
+            <div class="download-grid">
+
+                <a href="docs/GasReport.pdf" class="download-btn" download>
+                    <span class="icon paper-icon">📄</span> Download Gas Report
+                </a>
+
+                <a href="docs/GasSensor.mp4" class="download-btn video-btn" download>
+                    <span class="icon video-icon">🎬</span> Download Video Demo
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <section class="details-section dark-bg">
+        <div class="container">
+            <h3 class="lavender-text">Hardware Configuration</h3>
+            <div class="grid">
+                <ul class="component-list">
+                    <li><strong>Microcontroller:</strong> STM32 (F4 series)</li>
+                    <li><strong>Sensor:</strong> MQ-2 Gas Sensor (Analog Output)</li>
+                    <li><strong>Communication:</strong> HC-05 Bluetooth Module</li>
+                    <li><strong>Display:</strong> I2C Liquid Crystal Display (LCD)</li>
+                    <li><strong>Indicators:</strong> PWM-controlled Passive Buzzer & LED</li>
+                </ul>
+                <div class="detail-image-container">
+                    <img src="images/MQ-2.png" alt="MQ-2 Sensor Setup" class="hardware-thumb">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <section class="details-section light-bg">
+        <div class="container">
+            <h2 class="dark-indigo-text">Software Logic & Implementation</h2>
+            <div class="info-block" style="border-left-color: #BC70FF;">
+                <p>The application runs a 1-second loop performing these critical steps:</p>
+                <ul>
+                    <li><strong>ADC Conversion:</strong> Reads 12-bit analog values and converts them to voltage.</li>
+                    <li><strong>PPM Calculation:</strong> Computes gas concentration using the log-log characteristic equation.</li>
+                    <li><strong>Threshold Monitoring:</strong> If concentration reaches &ge; 2000 PPM, the alarm activates.</li>
+                    <li><strong>Data Transmission:</strong> Status readings are sent wirelessly via UART at 9600 Baud.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <section class="details-section theme-bg">
+        <div class="container">
+            <h2 class="dark-indigo-text">Challenges & Resolutions</h2>
+
+            <div class="challenge-card">
+                <h4>Initial Communication Failure</h4>
+                <p>The HC-05 connected but displayed no data. This was resolved by verifying the 9600 Baud rate and correcting the wiring (TX to RX and RX to TX).</p>
+            </div>
+
+            <div class="challenge-card">
+                <h4>UART Peripheral Change</h4>
+                <p>A hardware pin change required switching the software configuration from USART2 to USART1 to maintain data integrity.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="project-footer">
+        <a href="FA2_HomePage.html" class="btn">Back to Project Gallery</a>
+    </footer>
+
+</body>
+</html>
